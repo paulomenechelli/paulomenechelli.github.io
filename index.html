@@ -326,7 +326,7 @@ document.getElementById('l-pt').addEventListener('click',()=>setLang('pt'));
 try{const s=localStorage.getItem('lang');if(s)setLang(s)}catch(e){}
 
 /* Contact form (preview: connects to a free form service on the live site) */
-const FORM_KEY=''; /* Web3Forms access key: delivers messages without showing the address */
+const FORM_KEY='fa6ee2d3-4f30-4ac6-b491-530818b59690'; /* Web3Forms access key: delivers messages without showing the address */
 const form=document.getElementById('form'),note=document.getElementById('fnote');
 form.addEventListener('submit',async e=>{e.preventDefault();const pt=document.documentElement.dataset.lang==='pt';
  if(!FORM_KEY){note.textContent=pt?'O formulário estará ativo em breve. Enquanto isso, escreva pelo LinkedIn.':'The form will be active soon. Meanwhile, please write via LinkedIn.';return}
