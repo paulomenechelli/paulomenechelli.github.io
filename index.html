@@ -100,6 +100,20 @@ nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height
 .fcard p{color:#c9bdb2;font-size:15px;margin:0 0 14px}
 .fcard .go{margin-top:auto;font-size:14px;font-weight:600}
 .fcard:hover h3{text-decoration:underline;text-underline-offset:4px}
+.press{background:#fff;color:#17130f;border-bottom:1px solid var(--line);padding-block:28px}
+.press .wrap{display:flex;align-items:center;gap:16px 40px;flex-wrap:wrap;justify-content:space-between}
+.press p{margin:0;font-weight:600;font-size:15px;color:#5d544c}
+.logos{display:flex;align-items:center;gap:20px 36px;flex-wrap:wrap}
+.logos img{height:64px;width:auto;display:block;border-radius:3px}
+.fimg{display:block;width:calc(100% + 44px);margin:-22px -22px 18px;aspect-ratio:4/3;object-fit:cover;border-radius:0}
+.watch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.vid{background:#221c1a;border-radius:6px;overflow:hidden}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vid p{margin:0;padding:14px 18px;font-size:15px;color:#d8cdc2}
+.vid b{color:#fff;font-weight:600}
+.pods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:44px}
+.pods iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+.subh{font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:#fff;margin:0 0 16px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #5a4e48;border-radius:99px;font-size:14.5px}
 .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17130f;font-weight:600}
@@ -123,7 +137,7 @@ form .btn{border:0;cursor:pointer;font:600 16px "Public Sans",sans-serif;justify
 .side .btn{margin-top:6px}
 footer{background:var(--redD);color:#f7d9cf;padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.portrait{max-width:340px}.portrait img{max-height:420px}.offers,.feat{grid-template-columns:minmax(0,1fr)}.fcard{min-height:0}.pubs,.books{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.portrait{max-width:340px}.portrait img{max-height:420px}.offers,.feat,.watch,.pods{grid-template-columns:minmax(0,1fr)}.logos img{height:48px}.fcard{min-height:0}.pubs,.books{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.arch li{grid-template-columns:3.6em minmax(0,1fr)}.arch .topic,.arch li>:last-child{grid-column:2}.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links a{flex:none}}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.book{grid-template-columns:64px minmax(0,1fr)}.spine{height:92px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel{animation:none!important}}
@@ -168,6 +182,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
   <svg class="strip" id="strip" role="img" aria-label="A film strip whose frames show motifs from China and Brazil"></svg>
 </header>
+
+<section class="band press" aria-label="Press">
+  <div class="wrap">
+    <p><span class="en">Research cited and interviews in</span><span class="pt">Pesquisa citada e entrevistas em</span></p>
+    <div class="logos">
+      <img src="https://static.wixstatic.com/media/199097_b2e0318b046349d699958acf9125a1ad~mv2.jpg/v1/fill/w_192,h_192,al_c,q_85/logo-globo.jpg" alt="O Globo" width="64" height="64">
+      <img src="https://static.wixstatic.com/media/199097_dcedfa6dd37d442e9fbcca3056417000~mv2.jpg/v1/fill/w_294,h_195,al_c,q_85/logo-folha.jpg" alt="Folha de S.Paulo" width="97" height="64">
+      <img src="https://static.wixstatic.com/media/199097_b5b310a6515c44d18d29ae34d7b63d33~mv2.png/v1/fill/w_294,h_167,al_c,q_85/logo-dw.png" alt="Deutsche Welle" width="113" height="64">
+      <img src="https://static.wixstatic.com/media/199097_4a3242a08b6645dfa8bacc75cbd13a9e~mv2.png/v1/fill/w_192,h_192,al_c,q_85/logo-scmp.png" alt="South China Morning Post" width="64" height="64">
+      <img src="https://static.wixstatic.com/media/199097_cb0d921cffc84e09ba67f280ff90be98~mv2.webp/v1/fill/w_192,h_192,al_c,q_85/logo-g1.webp" alt="g1" width="64" height="64">
+    </div>
+  </div>
+</section>
 
 <section class="band about" id="about">
   <div class="wrap grid2">
@@ -217,6 +244,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p><span class="en">Interviews, analysis and research cited by Brazilian and international outlets.</span><span class="pt">Entrevistas, análises e pesquisa citada por veículos brasileiros e internacionais.</span></p>
     </div>
     <div class="feat" id="feat"></div>
+    <h3 class="subh"><span class="en">Watch and listen</span><span class="pt">Assista e ouça</span></h3>
+    <div class="watch">
+      <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/szwM0py8NG0" title="CGTN, China 24" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><p><b>CGTN, China 24</b>. <span class="en">Live analysis on cultural diplomacy and film co-productions among BRICS countries.</span><span class="pt">Análise ao vivo sobre diplomacia cultural e coproduções de cinema entre os BRICS.</span></p></div>
+      <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/3q1yxgapW1c" title="Cinema Chinês, CPFL Intercâmbio Brasil China" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><p><b>CPFL Intercâmbio Brasil China, 2026</b>. <span class="en">How the Chinese film industry works, with Milena Panda.</span><span class="pt">Como funciona a indústria cinematográfica chinesa, com Milena Panda.</span></p></div>
+    </div>
+    <div class="pods">
+      <iframe src="https://open.spotify.com/embed/episode/3aXZ9hmcDqBV04PmCx1C3J?theme=0" title="O Assunto (g1)" loading="lazy" allow="encrypted-media"></iframe>
+      <iframe src="https://open.spotify.com/embed/episode/71t5JkMIbp0lvyRnWYbsxQ?theme=0" title="Fala Wega" loading="lazy" allow="encrypted-media"></iframe>
+    </div>
+    <h3 class="subh"><span class="en">Archive</span><span class="pt">Arquivo</span></h3>
     <div class="filters" role="group" aria-label="Filter">
       <button class="chip" data-f="all" aria-pressed="true"><span class="en">All</span><span class="pt">Tudo</span></button>
       <button class="chip" data-f="press" aria-pressed="false"><span class="en">Press</span><span class="pt">Imprensa</span></button>
@@ -285,14 +322,10 @@ document.getElementById('pubgroups').innerHTML=groups.map(([g,en,pt])=>`<div cla
 
 /* Media: this list becomes data/media.json on the live site */
 const media=[
- {f:1,k:'press',y:2026,o:'Folha de S.Paulo',t:['Brazil-China Cultural Year: from audience to interlocutor','Ano Cultural Brasil-China: de audiência a interlocutor'],d:['Igor Patrick\'s column draws on my research on Chinese cultural diplomacy and gaps in Latin American perceptions.','A coluna de Igor Patrick usa minha pesquisa sobre diplomacia cultural chinesa e as lacunas na percepção latino-americana.'],u:'https://www1.folha.uol.com.br/amp/colunas/igor-patrick/2026/03/ano-cultural-pode-transformar-brasil-em-interlocutor-da-china-nao-apenas-audiencia.shtml'},
- {f:1,k:'press',y:'',o:'Deutsche Welle',t:['How China projects power in Latin America through media partnerships','China projeta poder na América Latina com parcerias de mídia'],d:['Bruno Lupion\'s report uses my research on China\'s partnerships with Latin American media.','A reportagem de Bruno Lupion usa minha pesquisa sobre as parcerias da China com a mídia latino-americana.'],u:'https://www.dw.com/pt-br/china-projeta-poder-na-am%C3%A9rica-latina-com-parcerias-de-m%C3%ADdia/a-76589195'},
- {f:1,k:'press',y:2025,o:'O Globo',t:['China\'s soft power and the battle for cultural influence','O soft power chinês no Brasil'],d:['Marcelo Ninio\'s piece draws on my work on Chinese cinema, festivals and Confucius Institutes in Brazil.','O texto de Marcelo Ninio parte do meu trabalho sobre cinema chinês, festivais e Institutos Confúcio no Brasil.'],u:'https://oglobo.globo.com/blogs/marcelo-ninio/post/2025/11/o-soft-power-chines-no-brasil.ghtml'},
- {k:'tv',y:2026,o:'CPFL Intercâmbio Brasil China (YouTube)',t:['Chinese cinema, with Milena Panda','Cinema chinês, com Milena Panda'],u:'https://www.youtube.com/watch?v=3q1yxgapW1c'},
+ {f:1,k:'press',y:2026,o:'Folha de S.Paulo',img:'https://static.wixstatic.com/media/199097_b1a9e0396bb34daeb44416cb6ae065f5~mv2.png/v1/crop/x_177,y_0,w_414,h_510/fill/w_720,h_540,al_c,q_85/ano-cultural.png',t:['Brazil-China Cultural Year: from audience to interlocutor','Ano Cultural Brasil-China: de audiência a interlocutor'],d:['Igor Patrick\'s column draws on my research on Chinese cultural diplomacy and gaps in Latin American perceptions.','A coluna de Igor Patrick usa minha pesquisa sobre diplomacia cultural chinesa e as lacunas na percepção latino-americana.'],u:'https://www1.folha.uol.com.br/amp/colunas/igor-patrick/2026/03/ano-cultural-pode-transformar-brasil-em-interlocutor-da-china-nao-apenas-audiencia.shtml'},
+ {f:1,k:'press',y:'',o:'Deutsche Welle',img:'https://static.wixstatic.com/media/199097_ac6e165806e94c018a42b19f34ea5081~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/dw.webp',t:['How China projects power in Latin America through media partnerships','China projeta poder na América Latina com parcerias de mídia'],d:['Bruno Lupion\'s report uses my research on China\'s partnerships with Latin American media.','A reportagem de Bruno Lupion usa minha pesquisa sobre as parcerias da China com a mídia latino-americana.'],u:'https://www.dw.com/pt-br/china-projeta-poder-na-am%C3%A9rica-latina-com-parcerias-de-m%C3%ADdia/a-76589195'},
+ {f:1,k:'press',y:2025,o:'O Globo',img:'https://static.wixstatic.com/media/199097_61f9cbb5dd6442de9d4d6baacd192e0b~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/nezha2.webp',t:['China\'s soft power and the battle for cultural influence','O soft power chinês no Brasil'],d:['Marcelo Ninio\'s piece draws on my work on Chinese cinema, festivals and Confucius Institutes in Brazil.','O texto de Marcelo Ninio parte do meu trabalho sobre cinema chinês, festivais e Institutos Confúcio no Brasil.'],u:'https://oglobo.globo.com/blogs/marcelo-ninio/post/2025/11/o-soft-power-chines-no-brasil.ghtml'},
  {k:'tv',y:2026,o:'CGTN',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
- {k:'tv',y:'',o:'CGTN, China 24',t:['Cultural diplomacy and film co-productions among BRICS countries','Diplomacia cultural e coproduções de cinema entre os BRICS']},
- {k:'pod',y:'',o:'G1, O Assunto',t:['Tibet, the Dalai Lama and China\'s strategic narratives','Tibete, Dalai Lama e as narrativas estratégicas da China']},
- {k:'pod',y:'',o:'Fala Wega',t:['China\'s film industry and cinema as a diplomatic tool','A indústria de cinema da China e o cinema como ferramenta diplomática']},
  {k:'pod',y:2026,o:'Mundioka (Sputnik)',t:['BRICS','BRICS']},
  {k:'pod',y:2025,o:'Mundioka (Sputnik)',t:['BRICS and the cultural side of the Global South','O BRICS e a dimensão cultural do Sul Global'],u:'https://open.spotify.com/episode/4WuN6rHRFYQEfrGpRoBYnG'},
  {k:'pod',y:2024,o:'Mundioka (Sputnik)',t:['How China uses culture as diplomacy in Brazil','De que maneira a China usa a cultura como diplomacia'],u:'https://noticiabrasil.net.br/20240122/de-que-maneira-a-china-usa-a-cultura-como-diplomacia-32663562.html'},
@@ -311,7 +344,7 @@ const media=[
  {k:'press',y:2020,o:'O Globo',t:['How China overtook Hollywood at the global box office','Como a China tomou de Hollywood a liderança nas bilheterias'],u:'https://oglobo.globo.com/cultura/como-china-tomou-de-hollywood-lideranca-nas-bilheterias-em-todo-mundo-24733789'},
  {k:'press',y:2020,o:'Revista Extramuros (Macau)',t:['Why Mulan failed on its return home','O fracasso de Mulan no regresso a casa'],u:'https://www.extramuros.net/2020/11/03/o-fracasso-de-mulan-no-regresso-a-casa'}
 ];
-document.getElementById('feat').innerHTML=media.filter(m=>m.f).map(m=>`<a class="fcard" href="${esc(m.u)}"><span class="outlet">${esc(m.o)}${m.y?' · '+esc(m.y):''}</span><h3>${L(m.t[0],m.t[1])}</h3><p>${L(m.d[0],m.d[1])}</p><span class="go">${L('Read the article','Ler a matéria')} →</span></a>`).join('');
+document.getElementById('feat').innerHTML=media.filter(m=>m.f).map(m=>`<a class="fcard" href="${esc(m.u)}">${m.img?`<img class="fimg" src="${esc(m.img)}" alt="" loading="lazy" width="720" height="540">`:''}<span class="outlet">${esc(m.o)}${m.y?' · '+esc(m.y):''}</span><h3>${L(m.t[0],m.t[1])}</h3><p>${L(m.d[0],m.d[1])}</p><span class="go">${L('Read the article','Ler a matéria')} →</span></a>`).join('');
 const arch=document.getElementById('arch');
 const kinds={press:['Press','Imprensa'],tv:['TV & radio','TV e rádio'],pod:['Podcast','Podcast']};
 const rest=media.filter(m=>!m.f).sort((a,b)=>(Number(b.y)||9999)-(Number(a.y)||9999));
