@@ -151,6 +151,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel{animation:none!important}}
 .reel{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* VARIANTE CLARA: fundo branco dominante, vermelho como assinatura em detalhes */
+nav{background:var(--bg);color:var(--ink);border-bottom:3px solid var(--red)}
+.brand{color:var(--red)}
+.lang{border-color:var(--line)}
+.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+.hero{background:var(--bg);color:var(--ink)}
+.role{color:var(--red);font-weight:500}
+.lede{color:var(--soft)}
+.btn{border-color:var(--red)}
+.btn.solid{background:var(--red);color:#fff}
+.btn.ghost{color:var(--red)}
+.facts{border-top-color:var(--line)}
+.facts b{color:var(--red)}
+.facts span{color:var(--soft)}
+.portrait img{box-shadow:12px 12px 0 var(--red)}
+.press{background:var(--card)}
+.media{background:var(--card);color:var(--ink)}
+.media .sec-head p{color:var(--soft)}
+.media .kicker{color:var(--red)!important}
+.fcard{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--red)}
+.fcard .outlet{color:var(--red)}
+.fcard h3{color:var(--ink)}
+.fcard p{color:var(--soft)}
+.vid{background:var(--bg);border:1px solid var(--line)}
+.vid p{color:var(--soft)}
+.vid b{color:var(--ink)}
+.subh{color:var(--ink)}
+.chip{border-color:var(--line)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.arch li{border-bottom-color:var(--line)}
+.arch .yr,.arch a{color:var(--red)}
+.arch .topic{color:var(--soft)}
+footer{background:#17130f;color:#d8cdc2}
 </style>
 </head>
 <body>
