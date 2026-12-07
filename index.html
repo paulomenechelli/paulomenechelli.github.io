@@ -164,6 +164,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .pres figure{margin:0}.pres img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 .pres figcaption{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.4}.pres b{color:var(--ink);font-weight:600}
 @media(max-width:600px){.pres{grid-template-columns:minmax(0,1fr)}}
+.nye{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center;margin:-16px 0 40px;padding:18px;border:1px solid var(--line);border-radius:6px}
+.nye img{display:block;width:100%;height:auto;border-radius:3px}
+.nye p{margin:0;color:var(--soft)}.nye b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.nye{grid-template-columns:110px minmax(0,1fr)}}
 /* VARIANTE CLARA: fundo branco dominante, vermelho como assinatura em detalhes */
 nav{background:var(--bg);color:var(--ink);border-bottom:3px solid var(--red)}
 .brand{color:var(--red)}
@@ -297,6 +301,7 @@ footer{background:#17130f;color:#d8cdc2}
       <div><p class="kicker"><span class="en">Publications</span><span class="pt">Publicações</span></p><h2><span class="en">Books, articles and chapters</span><span class="pt">Livros, artigos e capítulos</span></h2></div>
     </div>
     <div class="books" id="books"></div>
+    <figure class="nye"><img src="img/nye-2022.jpg" alt="Paulo Menechelli with Joseph Nye" loading="lazy" width="600" height="660"><figcaption><p><b><span class="en">Research interview with Joseph Nye</span><span class="pt">Entrevista de pesquisa com Joseph Nye</span></b></p><p><span class="en">For the doctoral thesis, an interview with the scholar who coined the concept of soft power. Harvard Kennedy School, Cambridge (MA), December 6, 2022.</span><span class="pt">Para a tese de doutorado, entrevista com o autor do conceito de soft power. Harvard Kennedy School, Cambridge (EUA), 6 de dezembro de 2022.</span></p></figcaption></figure>
     <div id="pubgroups"></div>
   </div>
 </section>
