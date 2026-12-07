@@ -126,7 +126,7 @@ nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height
 .chip{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #5a4e48;border-radius:99px;font-size:14.5px}
 .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17130f;font-weight:600}
 .arch{list-style:none;margin:0;padding:0}
-.arch li{display:grid;grid-template-columns:4.2em minmax(9em,13em) minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid #2f2826}
+.arch li{display:grid;grid-template-columns:4.2em minmax(9em,13em) minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid #2f2826}
 .arch .yr{color:var(--gold)}
 .arch .out{font-weight:600}
 .arch .topic{color:#d8cdc2}
@@ -152,6 +152,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .reel{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 32px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.4}
+.gal b{color:var(--ink);font-weight:600}
+.th{width:96px;height:54px;object-fit:cover;border-radius:3px;flex:none}
+.arch .topic{display:flex;gap:14px;align-items:center}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* VARIANTE CLARA: fundo branco dominante, vermelho como assinatura em detalhes */
 nav{background:var(--bg);color:var(--ink);border-bottom:3px solid var(--red)}
 .brand{color:var(--red)}
@@ -265,6 +273,12 @@ footer{background:#17130f;color:#d8cdc2}
       <div class="offer"><h3><span class="en">Keynotes &amp; panels</span><span class="pt">Palestras e painéis</span></h3><p><span class="en">Talks on soft power, cinema and the China-Brazil relationship, in English or Portuguese.</span><span class="pt">Palestras sobre soft power, cinema e a relação Brasil-China, em português ou inglês.</span></p></div>
       <div class="offer"><h3><span class="en">Academic collaboration</span><span class="pt">Colaboração acadêmica</span></h3><p><span class="en">Joint research, edited volumes, peer review and international cooperation projects.</span><span class="pt">Pesquisa conjunta, coletâneas, pareceres e projetos de cooperação internacional.</span></p></div>
     </div>
+    <div class="gal">
+      <figure><img src="img/talk-cebri-painel.jpg" alt="Panel at the CEBRI conference on 50 years of Brazil-China relations" loading="lazy" width="1100" height="1467"><figcaption><b>CEBRI, 2024</b>. <span class="en">50 Years of Brazil-China Relations, panel on global governance reform</span><span class="pt">50 anos da relação Brasil-China, painel sobre reforma da governança global</span></figcaption></figure>
+      <figure><img src="img/talk-cebri.jpg" alt="Paulo Menechelli speaking on a panel" loading="lazy" width="700" height="1050" style="object-position:50% 30%"><figcaption><b>CEBRI, 2024</b>. <span class="en">Speaker alongside government and Chinese academy representatives</span><span class="pt">Palestrante ao lado de representantes do governo e da academia chinesa</span></figcaption></figure>
+      <figure><img src="img/talk-uva.jpg" alt="Paulo Menechelli lecturing at the University of Virginia" loading="lazy" width="700" height="1060" style="object-position:70% 40%"><figcaption><b>University of Virginia, 2023</b>. <span class="en">Talk "China and the Cinema", Media Studies and East Asia Center</span><span class="pt">Palestra "China and the Cinema", Media Studies e East Asia Center</span></figcaption></figure>
+      <figure><img src="img/g20.jpg" alt="Paulo Menechelli as a delegate at Brazil's G20" loading="lazy" width="1100" height="825" style="object-position:50% 40%"><figcaption><b>G20 Brasil, 2024</b>. <span class="en">Delegate during Brazil's G20 presidency</span><span class="pt">Delegado durante a presidência brasileira do G20</span></figcaption></figure>
+    </div>
     <a class="btn dark" href="#contact"><span class="en">Start a conversation</span><span class="pt">Vamos conversar</span></a>
   </div>
 </section>
@@ -367,7 +381,8 @@ const media=[
  {f:1,k:'press',y:2026,o:'Folha de S.Paulo',img:'https://static.wixstatic.com/media/199097_b1a9e0396bb34daeb44416cb6ae065f5~mv2.png/v1/crop/x_177,y_0,w_414,h_510/fill/w_720,h_540,al_c,q_85/ano-cultural.png',t:['Brazil-China Cultural Year: from audience to interlocutor','Ano Cultural Brasil-China: de audiência a interlocutor'],d:['Igor Patrick\'s column draws on my research on Chinese cultural diplomacy and gaps in Latin American perceptions.','A coluna de Igor Patrick usa minha pesquisa sobre diplomacia cultural chinesa e as lacunas na percepção latino-americana.'],u:'https://www1.folha.uol.com.br/amp/colunas/igor-patrick/2026/03/ano-cultural-pode-transformar-brasil-em-interlocutor-da-china-nao-apenas-audiencia.shtml'},
  {f:1,k:'press',y:'',o:'Deutsche Welle',img:'https://static.wixstatic.com/media/199097_ac6e165806e94c018a42b19f34ea5081~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/dw.webp',t:['How China projects power in Latin America through media partnerships','China projeta poder na América Latina com parcerias de mídia'],d:['Bruno Lupion\'s report uses my research on China\'s partnerships with Latin American media.','A reportagem de Bruno Lupion usa minha pesquisa sobre as parcerias da China com a mídia latino-americana.'],u:'https://www.dw.com/pt-br/china-projeta-poder-na-am%C3%A9rica-latina-com-parcerias-de-m%C3%ADdia/a-76589195'},
  {f:1,k:'press',y:2025,o:'O Globo',img:'https://static.wixstatic.com/media/199097_61f9cbb5dd6442de9d4d6baacd192e0b~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/nezha2.webp',t:['China\'s soft power and the battle for cultural influence','O soft power chinês no Brasil'],d:['Marcelo Ninio\'s piece draws on my work on Chinese cinema, festivals and Confucius Institutes in Brazil.','O texto de Marcelo Ninio parte do meu trabalho sobre cinema chinês, festivais e Institutos Confúcio no Brasil.'],u:'https://oglobo.globo.com/blogs/marcelo-ninio/post/2025/11/o-soft-power-chines-no-brasil.ghtml'},
- {k:'tv',y:2026,o:'CGTN',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
+ {k:'tv',y:'',o:'CCTV-13 (China)',t:['Interview on Chinese TV series in Brazil','Entrevista sobre séries chinesas no Brasil'],th:'img/media-cctv.jpg'},
+ {k:'tv',y:2026,o:'CGTN',th:'img/media-cgtn.jpg',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
  {k:'pod',y:2026,o:'Mundioka (Sputnik)',t:['BRICS','BRICS']},
  {k:'pod',y:2025,o:'Mundioka (Sputnik)',t:['BRICS and the cultural side of the Global South','O BRICS e a dimensão cultural do Sul Global'],u:'https://open.spotify.com/episode/4WuN6rHRFYQEfrGpRoBYnG'},
  {k:'pod',y:2024,o:'Mundioka (Sputnik)',t:['How China uses culture as diplomacy in Brazil','De que maneira a China usa a cultura como diplomacia'],u:'https://noticiabrasil.net.br/20240122/de-que-maneira-a-china-usa-a-cultura-como-diplomacia-32663562.html'},
@@ -381,7 +396,7 @@ const media=[
  {k:'press',y:2021,o:'GQ Brasil',t:['Representation in Shang-Chi','Representatividade em Shang-Chi'],u:'https://gq.globo.com/Cultura/noticia/2021/09/shang-chi-lenda-dez-aneis-filme-marvel-racismo-representatividade-diversidade.html'},
  {k:'press',y:2021,o:'Folha de S.Paulo, China Terra do Meio',t:['The Middle Kingdom and global influence','China, Terra do Meio'],u:'https://chinaterradomeio.blogfolha.uol.com.br/2021/04/30/china-terra-do-meio'},
  {k:'press',y:2021,o:'Sputnik News',t:['Big Tech regulation and the Alibaba case','Regulação das big techs e o caso Alibaba'],u:'https://noticiabrasil.net.br/20210107/alem-de-jack-ma-investigacao-contra-alibaba-e-repressao-chinesa-ou-tendencia-mundial-16742631.html'},
- {k:'tv',y:2021,o:'Mundo China (Band News / CCTV)',t:['Chinese dramas in Brazil','Dramas chineses no Brasil'],u:'https://www.youtube.com/watch?v=6BnXLau6YUM'},
+ {k:'tv',y:2021,o:'Mundo China (Band News / CCTV)',th:'img/media-band.jpg',t:['Chinese dramas in Brazil','Dramas chineses no Brasil'],u:'https://www.youtube.com/watch?v=6BnXLau6YUM'},
  {k:'pod',y:2021,o:'Chutando a Escada',t:['International relations and the China-Brazil agenda','Relações internacionais e a agenda Brasil-China'],u:'https://chutandoaescada.com.br/2021/12/18/chute-244/'},
  {k:'press',y:2020,o:'O Globo',t:['How China overtook Hollywood at the global box office','Como a China tomou de Hollywood a liderança nas bilheterias'],u:'https://oglobo.globo.com/cultura/como-china-tomou-de-hollywood-lideranca-nas-bilheterias-em-todo-mundo-24733789'},
  {k:'press',y:2020,o:'Revista Extramuros (Macau)',t:['Why Mulan failed on its return home','O fracasso de Mulan no regresso a casa'],u:'https://www.extramuros.net/2020/11/03/o-fracasso-de-mulan-no-regresso-a-casa'}
@@ -390,7 +405,7 @@ document.getElementById('feat').innerHTML=media.filter(m=>m.f).map(m=>`<a class=
 const arch=document.getElementById('arch');
 const kinds={press:['Press','Imprensa'],tv:['TV & radio','TV e rádio'],pod:['Podcast','Podcast']};
 const rest=media.filter(m=>!m.f).sort((a,b)=>(Number(b.y)||9999)-(Number(a.y)||9999));
-const draw=f=>{arch.innerHTML=rest.filter(m=>f==='all'||m.k===f).map(m=>`<li><span class="yr">${esc(m.y)}</span><span class="out">${esc(m.o)}</span><span class="topic">${L(m.t[0],m.t[1])}</span>${m.u?`<a href="${esc(m.u)}">${L('Open','Abrir')} →</a>`:`<span class="na">${L(kinds[m.k][0],kinds[m.k][1])}</span>`}</li>`).join('')};
+const draw=f=>{arch.innerHTML=rest.filter(m=>f==='all'||m.k===f).map(m=>`<li><span class="yr">${esc(m.y)}</span><span class="out">${esc(m.o)}</span><span class="topic">${m.th?`<img class="th" src="${esc(m.th)}" alt="" loading="lazy" width="96" height="54">`:''}<span>${L(m.t[0],m.t[1])}</span></span>${m.u?`<a href="${esc(m.u)}">${L('Open','Abrir')} →</a>`:`<span class="na">${L(kinds[m.k][0],kinds[m.k][1])}</span>`}</li>`).join('')};
 draw('all');
 for(const c of document.querySelectorAll('.chip'))c.addEventListener('click',()=>{for(const o of document.querySelectorAll('.chip'))o.setAttribute('aria-pressed',o===c);draw(c.dataset.f)});
 
