@@ -10,9 +10,11 @@
 <meta property="og:title" content="Paulo Menechelli, PhD | China-Brazil Relations &amp; Cultural Diplomacy">
 <meta property="og:description" content="Research, talks and commentary on China's cultural diplomacy, media and strategic narratives in Brazil and Latin America.">
 <meta property="og:url" content="https://paulomenechelli.com/">
-<meta property="og:image" content="https://paulomenechelli.com/img/paulo.jpg">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Paulo Menechelli","honorificSuffix":"PhD","url":"https://paulomenechelli.com/","image":"https://paulomenechelli.com/img/paulo.jpg","jobTitle":"Researcher, China-Brazil Relations and Cultural Diplomacy","alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidade de Brasília"},{"@type":"CollegeOrUniversity","name":"Universidade de São Paulo"}],"knowsAbout":["China","Cultural diplomacy","Soft power","Chinese cinema","Strategic narratives","China-Brazil relations"],"sameAs":["https://www.linkedin.com/in/paulomenechelli/"]}</script>
+<meta property="og:image" content="https://paulomenechelli.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Paulo Menechelli","honorificSuffix":"PhD","url":"https://paulomenechelli.com/","image":"https://paulomenechelli.com/img/paulo.jpg","jobTitle":"Researcher, China-Brazil Relations and Cultural Diplomacy","alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidade de Brasília"},{"@type":"CollegeOrUniversity","name":"Universidade de São Paulo"}],"knowsAbout":["China","Cultural diplomacy","Soft power","Chinese cinema","Strategic narratives","China-Brazil relations"],"sameAs":["https://www.linkedin.com/in/paulomenechelli/","https://orcid.org/0000-0003-1402-265X","http://lattes.cnpq.br/2272692852186200","https://scholar.google.com.br/citations?user=bUMQE8gAAAAJ","https://unb.academia.edu/PauloMenechelliFilho"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -201,6 +203,15 @@ nav{background:var(--bg);color:var(--ink);border-bottom:3px solid var(--red)}
 .arch .yr,.arch a{color:var(--red)}
 .arch .topic{color:var(--soft)}
 footer{background:#17130f;color:#d8cdc2}
+.recent{padding:20px max(5vw,16px);border-bottom:1px solid var(--line)}
+.recent .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;align-items:start}
+.rlab{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding-top:3px}
+#recent{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+#recent a{display:grid;gap:2px;text-decoration:none}
+#recent .ro{font-size:13px;color:var(--soft);font-weight:600}
+#recent .rt{font-size:15.5px;line-height:1.35}
+#recent a:hover .rt{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.recent .wrap,#recent{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -252,6 +263,10 @@ footer{background:#17130f;color:#d8cdc2}
       <img src="https://static.wixstatic.com/media/199097_cb0d921cffc84e09ba67f280ff90be98~mv2.webp/v1/fill/w_192,h_192,al_c,q_85/logo-g1.webp" alt="g1" width="64" height="64">
     </div>
   </div>
+</section>
+
+<section class="recent" aria-label="Recent">
+  <div class="wrap"><span class="rlab"><span class="en">Recent</span><span class="pt">Recente</span></span><ul id="recent"></ul></div>
 </section>
 
 <section class="band about" id="about">
@@ -340,7 +355,7 @@ footer{background:#17130f;color:#d8cdc2}
       <h2><span class="en">Get in touch</span><span class="pt">Fale comigo</span></h2>
       <p style="margin-top:16px"><span class="en">Open to talks, interviews and academic collaborations. For time-sensitive media requests, note it in the subject line.</span><span class="pt">Aberto a palestras, entrevistas e colaborações acadêmicas. Para pedidos urgentes da imprensa, indique no assunto.</span></p>
       <p>Brasília, Brazil</p>
-      <div class="cta"><a class="btn dark" href="https://www.linkedin.com/in/paulomenechelli/">LinkedIn</a><a class="btn ghost" href="https://scholar.google.com.br/citations?user=bUMQE8gAAAAJ">Google Scholar</a><a class="btn ghost" href="https://unb.academia.edu/PauloMenechelliFilho">Academia.edu</a></div>
+      <div class="cta"><a class="btn dark" href="https://www.linkedin.com/in/paulomenechelli/">LinkedIn</a><a class="btn ghost" href="https://scholar.google.com.br/citations?user=bUMQE8gAAAAJ">Google Scholar</a><a class="btn ghost" href="https://unb.academia.edu/PauloMenechelliFilho">Academia.edu</a><a class="btn ghost" href="https://orcid.org/0000-0003-1402-265X">ORCID</a><a class="btn ghost" href="http://lattes.cnpq.br/2272692852186200">Lattes</a></div>
     </div>
     <form id="form">
       <label for="f-first"><span class="en">First name</span><span class="pt">Nome</span><input id="f-first" name="first" autocomplete="given-name" required></label>
@@ -397,13 +412,13 @@ const media=[
  {f:1,k:'press',y:'',o:'Deutsche Welle',img:'https://static.wixstatic.com/media/199097_ac6e165806e94c018a42b19f34ea5081~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/dw.webp',t:['How China projects power in Latin America through media partnerships','China projeta poder na América Latina com parcerias de mídia'],d:['Bruno Lupion\'s report uses my research on China\'s partnerships with Latin American media.','A reportagem de Bruno Lupion usa minha pesquisa sobre as parcerias da China com a mídia latino-americana.'],u:'https://www.dw.com/pt-br/china-projeta-poder-na-am%C3%A9rica-latina-com-parcerias-de-m%C3%ADdia/a-76589195'},
  {f:1,k:'press',y:2025,o:'O Globo',img:'https://static.wixstatic.com/media/199097_61f9cbb5dd6442de9d4d6baacd192e0b~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/nezha2.webp',t:['China\'s soft power and the battle for cultural influence','O soft power chinês no Brasil'],d:['Marcelo Ninio\'s piece draws on my work on Chinese cinema, festivals and Confucius Institutes in Brazil.','O texto de Marcelo Ninio parte do meu trabalho sobre cinema chinês, festivais e Institutos Confúcio no Brasil.'],u:'https://oglobo.globo.com/blogs/marcelo-ninio/post/2025/11/o-soft-power-chines-no-brasil.ghtml'},
  {k:'tv',y:'',o:'CCTV-13 (China)',t:['Mundo China interview rebroadcast with Chinese subtitles','Entrevista do Mundo China reexibida com legendas em chinês'],th:'img/media-cctv.jpg'},
- {k:'press',y:2026,o:'Mundorama (article)',t:['China wants to win over Brazilian audiences through film, but is not there yet','A China quer conquistar o público brasileiro pelo cinema, mas ainda está chegando lá'],u:'https://www.mundorama.net/p/a-china-quer-conquistar-o-publico'},
+ {r:2,k:'press',y:2026,o:'Mundorama (article)',t:['China wants to win over Brazilian audiences through film, but is not there yet','A China quer conquistar o público brasileiro pelo cinema, mas ainda está chegando lá'],u:'https://www.mundorama.net/p/a-china-quer-conquistar-o-publico'},
  {k:'pod',y:2026,o:'Podcast Mundorama',t:['Cinema, soft power and China: the contest for Brazilian audiences','Cinema, soft power e China: a disputa pelo público brasileiro'],u:'https://www.mundorama.net/p/cinema-soft-power-e-china-a-disputa'},
  {k:'press',y:2024,o:'China Digital Times',t:['Coverage of the research on Chinese state media partnerships in Brazil','Repercussão da pesquisa sobre parcerias da mídia estatal chinesa no Brasil'],u:'https://chinadigitaltimes.net/2024/04/chinas-state-media-cooperation-with-brazilian-media-yields-soft-power-gains/'},
  {k:'press',y:2020,o:'Nexo Jornal',t:['Five books to understand contemporary China','5 livros para entender a China contemporânea'],u:'https://www.nexojornal.com.br/estante-favoritos/2020/05/03/5-livros-para-entender-a-china-contemporanea'},
  {k:'tv',y:2020,o:'Observa China, Observa Convida',t:['China and soft power','A China e o soft power']},
- {k:'pod',y:2026,o:'Jornal da USP, Momento China USP',t:['Is there a soft power with Chinese characteristics?','Existe um soft power com características chinesas?'],u:'https://jornal.usp.br/podcast/momento-china-usp-61-existe-um-soft-power-com-caracteristicas-chinesas/'},
- {k:'tv',y:2026,o:'CGTN',th:'img/media-cgtn.jpg',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
+ {r:3,k:'pod',y:2026,o:'Jornal da USP, Momento China USP',t:['Is there a soft power with Chinese characteristics?','Existe um soft power com características chinesas?'],u:'https://jornal.usp.br/podcast/momento-china-usp-61-existe-um-soft-power-com-caracteristicas-chinesas/'},
+ {r:1,k:'tv',y:2026,o:'CGTN',th:'img/media-cgtn.jpg',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
  {k:'pod',y:2026,o:'Mundioka (Sputnik)',t:['BRICS','BRICS']},
  {k:'pod',y:2025,o:'Mundioka (Sputnik)',t:['BRICS and the cultural side of the Global South','O BRICS e a dimensão cultural do Sul Global'],u:'https://open.spotify.com/episode/4WuN6rHRFYQEfrGpRoBYnG'},
  {k:'pod',y:2024,o:'Mundioka (Sputnik)',t:['How China uses culture as diplomacy in Brazil','De que maneira a China usa a cultura como diplomacia'],u:'https://noticiabrasil.net.br/20240122/de-que-maneira-a-china-usa-a-cultura-como-diplomacia-32663562.html'},
@@ -423,6 +438,7 @@ const media=[
  {k:'press',y:2020,o:'Revista Extramuros (Macau)',t:['Why Mulan failed on its return home','O fracasso de Mulan no regresso a casa'],u:'https://www.extramuros.net/2020/11/03/o-fracasso-de-mulan-no-regresso-a-casa'}
 ];
 document.getElementById('feat').innerHTML=media.filter(m=>m.f).map(m=>`<a class="fcard" href="${esc(m.u)}">${m.img?`<img class="fimg" src="${esc(m.img)}" alt="" loading="lazy" width="720" height="540">`:''}<span class="outlet">${esc(m.o)}${m.y?' · '+esc(m.y):''}</span><h3>${L(m.t[0],m.t[1])}</h3><p>${L(m.d[0],m.d[1])}</p><span class="go">${L('Read the article','Ler a matéria')} →</span></a>`).join('');
+document.getElementById('recent').innerHTML=media.filter(m=>m.r).sort((a,b)=>a.r-b.r).map(m=>`<li><a href="${esc(m.u)}"><span class="ro">${esc(m.o)} · ${esc(m.y)}</span><span class="rt">${L(m.t[0],m.t[1])}</span></a></li>`).join('');
 const arch=document.getElementById('arch');
 const kinds={press:['Press','Imprensa'],tv:['TV & radio','TV e rádio'],pod:['Podcast','Podcast']};
 const rest=media.filter(m=>!m.f).sort((a,b)=>(Number(b.y)||9999)-(Number(a.y)||9999));
