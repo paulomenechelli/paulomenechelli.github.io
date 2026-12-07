@@ -224,7 +224,7 @@ footer{background:#17130f;color:#d8cdc2}
       </div>
     <ul class="facts">
       <li><b><span class="en">Best Thesis</span><span class="pt">Melhor Tese</span></b><span class="en">Humanities, University of Brasília, 2024</span><span class="pt">Humanidades, Universidade de Brasília, 2024</span></li>
-      <li><b>100+</b><span class="en">Google Scholar citations of the RBPI article on Chinese cultural diplomacy</span><span class="pt">citações no Google Scholar do artigo da RBPI sobre diplomacia cultural chinesa</span></li>
+      <li><b>120+</b><span class="en">Google Scholar citations of the RBPI article on Chinese cultural diplomacy</span><span class="pt">citações no Google Scholar do artigo da RBPI sobre diplomacia cultural chinesa</span></li>
       <li><b>G20 · BRICS · COP30</b><span class="en">Brazilian presidencies</span><span class="pt">Presidências brasileiras</span></li>
     </ul>
     </div>
@@ -359,10 +359,10 @@ document.getElementById('books').innerHTML=books.map(b=>`<article class="book">$
 
 /* Articles and chapters */
 const pubs=[
- {g:'feat',y:2026,t:'Borrowing Microphones: Media Partnerships and China\'s Public Diplomacy in Latin America',m:'Communication and the Public (SAGE). With Pablo Sebastian Morales and Claudia Labarca',u:'https://journals.sagepub.com/doi/10.1177/20570473251414730'},
+ {g:'feat',y:2026,t:'Borrowing microphones: The instrumentalisation of media partnerships in China\'s public diplomacy efforts in Latin America',m:'Communication and the Public (SAGE). With Pablo Sebastian Morales and Claudia Labarca',u:'https://journals.sagepub.com/doi/10.1177/20570473251414730'},
  {g:'feat',y:2025,t:'China\'s Documentary Diplomacy in Latin America: a win-win approach?',m:'Journal of Public Diplomacy. With Pablo Sebastian Morales',u:'https://www.journalofpd.com/_files/ugd/75feb6_fa425ad0ece341f5ad9e0464c185459e.pdf'},
  {g:'feat',y:2025,t:'Cinema as soft power: China\'s strategic narratives in Brazil',m:'Revista Brasileira de Política Internacional (RBPI)',u:'https://doi.org/10.1590/0034-7329202500216'},
- {g:'feat',y:2019,t:'Chinese Cultural Diplomacy: instruments in China\'s strategy for international insertion in the 21st Century',m:['RBPI. Over 100 citations on Google Scholar','RBPI. Mais de 100 citações no Google Scholar'],u:'https://doi.org/10.1590/0034-7329201900105'},
+ {g:'feat',y:2019,t:'Chinese Cultural Diplomacy: instruments in China\'s strategy for international insertion in the 21st Century',m:['RBPI. Over 120 citations on Google Scholar','RBPI. Mais de 120 citações no Google Scholar'],u:'https://doi.org/10.1590/0034-7329201900105'},
  {g:'art',y:2025,t:'Editorial: The Cultural Dimension of International Relations: pathways, challenges, and transformations',m:'Revista Mural Internacional, v. 16. With Pablo Victor Fontes',u:'https://www.e-publicacoes.uerj.br/muralinternacional/article/view/95692/56500'},
  {g:'art',y:2024,t:'Communicating the authentic China: partnership agreements and the use of Chinese sources and voices by Brazilian media',m:'Chinese Journal of Communication. With Pablo Sebastian Morales',u:'https://www.tandfonline.com/doi/full/10.1080/17544750.2024.2335264'},
  {g:'art',y:2023,t:'Mundo China: The media partnership reframing China\'s image in Brazil',m:'International Communication Gazette. With Pablo Sebastian Morales',u:'https://journals.sagepub.com/doi/10.1177/17480485221139465'},
@@ -370,9 +370,11 @@ const pubs=[
  {g:'ch',y:2024,t:'Hearts & Minds, Votes & Contracts: China\'s State Media in Latin America',m:['Afterword. Kissinger Institute on China and the United States, Wilson Center','Posfácio. Kissinger Institute on China and the United States, Wilson Center'],u:'https://www.wilsoncenter.org/book/hearts-minds-votes-contracts-chinas-state-media-latin-america'},
  {g:'ch',y:2024,t:'"And You Shall Know the Truth...": Friends and Enemies in Jair Bolsonaro\'s Biblical Discourse',m:'In The Language of Politics. Springer Nature'},
  {g:'ch',y:2024,t:'The cultural dimension of Sino-African relations: soft power, cultural diplomacy, and cooperation',m:'In China-Africa Relations. UFPE University Press'},
+ {g:'conf',y:2017,t:'Diplomacia Cultural Chinesa: elementos de uma estratégia global',m:['6th ABRI National Meeting, PUC Minas, Belo Horizonte','6º Encontro Nacional da ABRI, PUC Minas, Belo Horizonte']},
+ {g:'conf',y:'',t:'Os Institutos Confúcio no Brasil: possibilidades de inserção da China por meio da diplomacia cultural',m:'Seminário Pesquisar China Contemporânea'},
  {g:'ch',y:2021,t:'"The Wandering Earth": International Organizations and Global Governance in a Future with Chinese Characteristics',m:'In As Relações Internacionais e o Cinema. Fino Traço'}
 ];
-const groups=[['feat','Featured articles','Artigos em destaque'],['art','More peer-reviewed articles','Outros artigos com revisão por pares'],['ch','Book chapters','Capítulos de livro']];
+const groups=[['feat','Featured articles','Artigos em destaque'],['art','More peer-reviewed articles','Outros artigos com revisão por pares'],['ch','Book chapters','Capítulos de livro'],['conf','Conference papers','Trabalhos em congressos']];
 const meta=m=>Array.isArray(m)?L(m[0],m[1]):esc(m);
 document.getElementById('pubgroups').innerHTML=groups.map(([g,en,pt])=>`<div class="group"><h3>${L(en,pt)}</h3><ul class="pubs">${pubs.filter(p=>p.g===g).map(p=>`<li class="pub"><span class="yr">${esc(p.y)}</span><div><h4>${esc(p.t)}</h4><p class="meta">${meta(p.m)}</p>${p.u?`<a class="more" href="${esc(p.u)}">${L('Read','Ler')} →</a>`:''}</div></li>`).join('')}</ul></div>`).join('');
 
@@ -386,7 +388,7 @@ const media=[
  {k:'pod',y:2026,o:'Podcast Mundorama',t:['Cinema, soft power and China: the contest for Brazilian audiences','Cinema, soft power e China: a disputa pelo público brasileiro'],u:'https://www.mundorama.net/p/cinema-soft-power-e-china-a-disputa'},
  {k:'press',y:2024,o:'China Digital Times',t:['Coverage of the research on Chinese state media partnerships in Brazil','Repercussão da pesquisa sobre parcerias da mídia estatal chinesa no Brasil'],u:'https://chinadigitaltimes.net/2024/04/chinas-state-media-cooperation-with-brazilian-media-yields-soft-power-gains/'},
  {k:'press',y:2020,o:'Nexo Jornal',t:['Five books to understand contemporary China','5 livros para entender a China contemporânea'],u:'https://www.nexojornal.com.br/estante-favoritos/2020/05/03/5-livros-para-entender-a-china-contemporanea'},
- {k:'tv',y:2020,o:'Observa China, Observa Convida',t:['China and soft power','A China e o soft power'],u:'https://www.youtube.com/watch?v=AlhqjIVqLiQ'},
+ {k:'tv',y:2020,o:'Observa China, Observa Convida',t:['China and soft power','A China e o soft power']},
  {k:'pod',y:2026,o:'Jornal da USP, Momento China USP',t:['Is there a soft power with Chinese characteristics?','Existe um soft power com características chinesas?'],u:'https://jornal.usp.br/podcast/momento-china-usp-61-existe-um-soft-power-com-caracteristicas-chinesas/'},
  {k:'tv',y:2026,o:'CGTN',th:'img/media-cgtn.jpg',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
  {k:'pod',y:2026,o:'Mundioka (Sputnik)',t:['BRICS','BRICS']},
