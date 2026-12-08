@@ -166,6 +166,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .pres figure{margin:0}.pres img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 .pres figcaption{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.4}.pres b{color:var(--ink);font-weight:600}
 @media(max-width:600px){.pres{grid-template-columns:minmax(0,1fr)}}
+.pbf{grid-template-columns:120px minmax(0,1fr);margin:-16px 0 24px}.pbf+.nye{margin-top:0}.pbf img{box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .nye{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center;margin:-16px 0 40px;padding:18px;border:1px solid var(--line);border-radius:6px}
 .nye img{display:block;width:100%;height:auto;border-radius:3px}
 .nye p{margin:0;color:var(--soft)}.nye b{color:var(--ink);font-weight:600}
@@ -316,6 +317,7 @@ footer{background:#17130f;color:#d8cdc2}
       <div><p class="kicker"><span class="en">Publications</span><span class="pt">Publicações</span></p><h2><span class="en">Books, articles and chapters</span><span class="pt">Livros, artigos e capítulos</span></h2></div>
     </div>
     <div class="books" id="books"></div>
+    <figure class="nye pbf"><a href="https://labasia.ifch.uerj.br/policy-paper"><img src="img/pb-diplomacia-cultural.jpg" alt="Cover of the policy briefing Diplomacia Cultural" loading="lazy" width="360" height="509"></a><figcaption><p class="kicker" style="margin-bottom:6px"><span class="en">New, 2026</span><span class="pt">Novo, 2026</span></p><p><b>Diplomacia cultural: China e América Latina através do ensino e do Instituto Confúcio</b>. <span class="en">LabÁsia (UERJ) Policy Briefing, vol. I. I wrote the presentation and sit on the editorial board. With interviews with Guo Cunhai (CASS), Cao Ting (Fudan), Lívia Reis and Vitor Ierusalimschy (Confucius Institute at UFF). Funded by CNPq.</span><span class="pt">Policy Briefing do LabÁsia (UERJ), vol. I. Escrevi a apresentação e integro o conselho editorial. Com entrevistas com Guo Cunhai (CASS), Cao Ting (Fudan), Lívia Reis e Vitor Ierusalimschy (Instituto Confúcio da UFF). Financiamento do CNPq.</span></p><p style="margin-top:8px"><a class="more" href="https://labasia.ifch.uerj.br/policy-paper"><span class="en">Read on LabÁsia</span><span class="pt">Ler no LabÁsia</span> →</a></p></figcaption></figure>
     <figure class="nye"><img src="img/nye-2022.jpg" alt="Paulo Menechelli with Joseph Nye" loading="lazy" width="600" height="660"><figcaption><p><b><span class="en">Research interview with Joseph Nye</span><span class="pt">Entrevista de pesquisa com Joseph Nye</span></b></p><p><span class="en">For the doctoral thesis, an interview with the scholar who coined the concept of soft power. Harvard Kennedy School, Cambridge (MA), December 6, 2022.</span><span class="pt">Para a tese de doutorado, entrevista com o autor do conceito de soft power. Harvard Kennedy School, Cambridge (EUA), 6 de dezembro de 2022.</span></p></figcaption></figure>
     <div id="pubgroups"></div>
   </div>
@@ -387,6 +389,7 @@ document.getElementById('books').innerHTML=books.map(b=>`<article class="book">$
 
 /* Articles and chapters */
 const pubs=[
+ {g:'pol',r:1,y:2026,o:'LabÁsia (UERJ), policy briefing',t:'Diplomacia cultural: China e América Latina através do ensino e do Instituto Confúcio',rt:['Policy briefing on Chinese cultural diplomacy in Latin America (I wrote the presentation)','Policy briefing sobre diplomacia cultural chinesa na América Latina (escrevi a apresentação)'],m:['LabÁsia (UERJ) Policy Briefing, vol. I. Presentation; editorial board','Policy Briefing do LabÁsia (UERJ), vol. I. Apresentação; conselho editorial'],u:'https://labasia.ifch.uerj.br/policy-paper'},
  {g:'feat',y:2026,t:'Borrowing microphones: The instrumentalisation of media partnerships in China\'s public diplomacy efforts in Latin America',m:'Communication and the Public (SAGE). With Pablo Sebastian Morales and Claudia Labarca',u:'https://journals.sagepub.com/doi/10.1177/20570473251414730'},
  {g:'feat',y:2025,t:'China\'s Documentary Diplomacy in Latin America: a win-win approach?',m:'Journal of Public Diplomacy. With Pablo Sebastian Morales',u:'https://www.journalofpd.com/_files/ugd/75feb6_fa425ad0ece341f5ad9e0464c185459e.pdf'},
  {g:'feat',y:2025,t:'Cinema as soft power: China\'s strategic narratives in Brazil',m:'Revista Brasileira de Política Internacional (RBPI)',u:'https://doi.org/10.1590/0034-7329202500216'},
@@ -402,7 +405,7 @@ const pubs=[
  {g:'conf',y:'',t:'Os Institutos Confúcio no Brasil: possibilidades de inserção da China por meio da diplomacia cultural',m:'Seminário Pesquisar China Contemporânea'},
  {g:'ch',y:2021,t:'"The Wandering Earth": International Organizations and Global Governance in a Future with Chinese Characteristics',m:'In As Relações Internacionais e o Cinema. Fino Traço'}
 ];
-const groups=[['feat','Featured articles','Artigos em destaque'],['art','More peer-reviewed articles','Outros artigos com revisão por pares'],['ch','Book chapters','Capítulos de livro'],['conf','Conference papers','Trabalhos em congressos']];
+const groups=[['feat','Featured articles','Artigos em destaque'],['art','More peer-reviewed articles','Outros artigos com revisão por pares'],['ch','Book chapters','Capítulos de livro'],['pol','Policy papers','Policy papers'],['conf','Conference papers','Trabalhos em congressos']];
 const meta=m=>Array.isArray(m)?L(m[0],m[1]):esc(m);
 document.getElementById('pubgroups').innerHTML=groups.map(([g,en,pt])=>`<div class="group"><h3>${L(en,pt)}</h3><ul class="pubs">${pubs.filter(p=>p.g===g).map(p=>`<li class="pub"><span class="yr">${esc(p.y)}</span><div><h4>${esc(p.t)}</h4><p class="meta">${meta(p.m)}</p>${p.u?`<a class="more" href="${esc(p.u)}">${L('Read','Ler')} →</a>`:''}</div></li>`).join('')}</ul></div>`).join('');
 
@@ -412,13 +415,13 @@ const media=[
  {f:1,k:'press',y:'',o:'Deutsche Welle',img:'https://static.wixstatic.com/media/199097_ac6e165806e94c018a42b19f34ea5081~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/dw.webp',t:['How China projects power in Latin America through media partnerships','China projeta poder na América Latina com parcerias de mídia'],d:['Bruno Lupion\'s report uses my research on China\'s partnerships with Latin American media.','A reportagem de Bruno Lupion usa minha pesquisa sobre as parcerias da China com a mídia latino-americana.'],u:'https://www.dw.com/pt-br/china-projeta-poder-na-am%C3%A9rica-latina-com-parcerias-de-m%C3%ADdia/a-76589195'},
  {f:1,k:'press',y:2025,o:'O Globo',img:'https://static.wixstatic.com/media/199097_61f9cbb5dd6442de9d4d6baacd192e0b~mv2.webp/v1/fill/w_720,h_540,al_c,q_85/nezha2.webp',t:['China\'s soft power and the battle for cultural influence','O soft power chinês no Brasil'],d:['Marcelo Ninio\'s piece draws on my work on Chinese cinema, festivals and Confucius Institutes in Brazil.','O texto de Marcelo Ninio parte do meu trabalho sobre cinema chinês, festivais e Institutos Confúcio no Brasil.'],u:'https://oglobo.globo.com/blogs/marcelo-ninio/post/2025/11/o-soft-power-chines-no-brasil.ghtml'},
  {k:'tv',y:'',o:'CCTV-13 (China)',t:['Mundo China interview rebroadcast with Chinese subtitles','Entrevista do Mundo China reexibida com legendas em chinês'],th:'img/media-cctv.jpg'},
- {r:2,k:'press',y:2026,o:'Mundorama (article)',t:['China wants to win over Brazilian audiences through film, but is not there yet','A China quer conquistar o público brasileiro pelo cinema, mas ainda está chegando lá'],u:'https://www.mundorama.net/p/a-china-quer-conquistar-o-publico'},
+ {r:3,k:'press',y:2026,o:'Mundorama (article)',t:['China wants to win over Brazilian audiences through film, but is not there yet','A China quer conquistar o público brasileiro pelo cinema, mas ainda está chegando lá'],u:'https://www.mundorama.net/p/a-china-quer-conquistar-o-publico'},
  {k:'pod',y:2026,o:'Podcast Mundorama',t:['Cinema, soft power and China: the contest for Brazilian audiences','Cinema, soft power e China: a disputa pelo público brasileiro'],u:'https://www.mundorama.net/p/cinema-soft-power-e-china-a-disputa'},
  {k:'press',y:2024,o:'China Digital Times',t:['Coverage of the research on Chinese state media partnerships in Brazil','Repercussão da pesquisa sobre parcerias da mídia estatal chinesa no Brasil'],u:'https://chinadigitaltimes.net/2024/04/chinas-state-media-cooperation-with-brazilian-media-yields-soft-power-gains/'},
  {k:'press',y:2020,o:'Nexo Jornal',t:['Five books to understand contemporary China','5 livros para entender a China contemporânea'],u:'https://www.nexojornal.com.br/estante-favoritos/2020/05/03/5-livros-para-entender-a-china-contemporanea'},
  {k:'tv',y:2020,o:'Observa China, Observa Convida',t:['China and soft power','A China e o soft power']},
- {r:3,k:'pod',y:2026,o:'Jornal da USP, Momento China USP',t:['Is there a soft power with Chinese characteristics?','Existe um soft power com características chinesas?'],u:'https://jornal.usp.br/podcast/momento-china-usp-61-existe-um-soft-power-com-caracteristicas-chinesas/'},
- {r:1,k:'tv',y:2026,o:'CGTN',th:'img/media-cgtn.jpg',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
+ {k:'pod',y:2026,o:'Jornal da USP, Momento China USP',t:['Is there a soft power with Chinese characteristics?','Existe um soft power com características chinesas?'],u:'https://jornal.usp.br/podcast/momento-china-usp-61-existe-um-soft-power-com-caracteristicas-chinesas/'},
+ {r:2,k:'tv',y:2026,o:'CGTN',th:'img/media-cgtn.jpg',t:['Interview: cinema, imagination and the Brazil-China Cultural Year','Entrevista: cinema, imaginário e o Ano Cultural Brasil-China'],u:'https://portuguese.cgtn.com/2026/10/20/ARTI1792465034818745'},
  {k:'pod',y:2026,o:'Mundioka (Sputnik)',t:['BRICS','BRICS']},
  {k:'pod',y:2025,o:'Mundioka (Sputnik)',t:['BRICS and the cultural side of the Global South','O BRICS e a dimensão cultural do Sul Global'],u:'https://open.spotify.com/episode/4WuN6rHRFYQEfrGpRoBYnG'},
  {k:'pod',y:2024,o:'Mundioka (Sputnik)',t:['How China uses culture as diplomacy in Brazil','De que maneira a China usa a cultura como diplomacia'],u:'https://noticiabrasil.net.br/20240122/de-que-maneira-a-china-usa-a-cultura-como-diplomacia-32663562.html'},
@@ -438,7 +441,7 @@ const media=[
  {k:'press',y:2020,o:'Revista Extramuros (Macau)',t:['Why Mulan failed on its return home','O fracasso de Mulan no regresso a casa'],u:'https://www.extramuros.net/2020/11/03/o-fracasso-de-mulan-no-regresso-a-casa'}
 ];
 document.getElementById('feat').innerHTML=media.filter(m=>m.f).map(m=>`<a class="fcard" href="${esc(m.u)}">${m.img?`<img class="fimg" src="${esc(m.img)}" alt="" loading="lazy" width="720" height="540">`:''}<span class="outlet">${esc(m.o)}${m.y?' · '+esc(m.y):''}</span><h3>${L(m.t[0],m.t[1])}</h3><p>${L(m.d[0],m.d[1])}</p><span class="go">${L('Read the article','Ler a matéria')} →</span></a>`).join('');
-document.getElementById('recent').innerHTML=media.filter(m=>m.r).sort((a,b)=>a.r-b.r).map(m=>`<li><a href="${esc(m.u)}"><span class="ro">${esc(m.o)} · ${esc(m.y)}</span><span class="rt">${L(m.t[0],m.t[1])}</span></a></li>`).join('');
+document.getElementById('recent').innerHTML=[...pubs,...media].filter(m=>m.r).sort((a,b)=>a.r-b.r).map(m=>`<li><a href="${esc(m.u)}"><span class="ro">${esc(m.o)} · ${esc(m.y)}</span><span class="rt">${m.rt?L(m.rt[0],m.rt[1]):L(m.t[0],m.t[1])}</span></a></li>`).join('');
 const arch=document.getElementById('arch');
 const kinds={press:['Press','Imprensa'],tv:['TV & radio','TV e rádio'],pod:['Podcast','Podcast']};
 const rest=media.filter(m=>!m.f).sort((a,b)=>(Number(b.y)||9999)-(Number(a.y)||9999));
